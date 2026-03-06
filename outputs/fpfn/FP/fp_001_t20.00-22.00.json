@@ -1,0 +1,13 @@
+{
+  "kind": "FP",
+  "source_event": {
+    "t_start": 20.0,
+    "t_end": 22.0,
+    "pair_id": "pX"
+  },
+  "clip": {
+    "t0": 18.0,
+    "t1": 24.0
+  },
+  "video_path": "data\\sample\\test_1.mp4"
+}
