@@ -8,7 +8,7 @@
     "event_precision": 0.5,
     "event_recall": 0.5,
     "event_f1": 0.5,
-    "fp_per_hour": 30.0,
+    "fp_per_hour": 38.29787234042553,
     "avg_detection_latency_sec": 0.1999999999999993
   },
   "matching": {

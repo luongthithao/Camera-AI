@@ -1,0 +1,34 @@
+{
+  "counts": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0
+  },
+  "metrics": {
+    "event_precision": 1.0,
+    "event_recall": 1.0,
+    "event_f1": 1.0,
+    "fp_per_hour": 0.0,
+    "avg_detection_latency_sec": 1.0
+  },
+  "matching": {
+    "iou_threshold": 0.3,
+    "matches": [
+      {
+        "gt": {
+          "t_start": 20.0,
+          "t_end": 22.0,
+          "pair_id": "p1"
+        },
+        "pred": {
+          "t_start": 21.0,
+          "t_end": 23.0,
+          "pair_id": "p1"
+        },
+        "iou": 0.3333333333333333
+      }
+    ],
+    "false_positives": [],
+    "false_negatives": []
+  }
+}
