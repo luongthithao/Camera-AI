@@ -1,8 +1,12 @@
 [
   {
-    "t_start": 21.0,
-    "t_end": 23.0,
-    "pair_id": "p1",
+    "t_start": 13.1,
+    "t_end": 16.4,
+    "decision": "violence"
+  },
+  {
+    "t_start": 76.2,
+    "t_end": 86.2,
     "decision": "violence"
   }
 ]

@@ -84,7 +84,9 @@ def safe_div(a: float, b: float) -> float:
     return a / b if b > 0 else 0.0
 
 
-def compute_latency_sec(matches: List[Tuple[int, int, float]], gt: List[Event], pred: List[Event]) -> float:
+def compute_latency_sec(
+    matches: List[Tuple[int, int, float]], gt: List[Event], pred: List[Event]
+) -> float:
     lat: List[float] = []
     for gi, pj, _ in matches:
         lat.append(max(0.0, pred[pj].t_start - gt[gi].t_start))
@@ -98,18 +100,33 @@ def ensure_dir_for_file(path: str) -> None:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Event-level benchmark for violence detection")
-    ap.add_argument("--gt", required=True, help="Path to GT events JSON (list of events)")
-    ap.add_argument("--pred", required=True, help="Path to predicted events JSON (list of events)")
-    ap.add_argument("--duration", type=float, required=True, help="Video duration in seconds (for FP/hour)")
+    ap = argparse.ArgumentParser(
+        description="Event-level benchmark for violence detection"
+    )
+    ap.add_argument(
+        "--gt", required=True, help="Path to GT events JSON (list of events)"
+    )
+    ap.add_argument(
+        "--pred", required=True, help="Path to predicted events JSON (list of events)"
+    )
+    ap.add_argument(
+        "--duration",
+        type=float,
+        required=True,
+        help="Video duration in seconds (for FP/hour)",
+    )
     ap.add_argument("--iou", type=float, default=0.3, help="IoU threshold for matching")
-    ap.add_argument("--out", default="outputs/reports/report.json", help="Output report path")
+    ap.add_argument(
+        "--out", default="outputs/reports/report.json", help="Output report path"
+    )
     args = ap.parse_args()
 
     gt = load_events(args.gt)
     pred = load_events(args.pred)
 
-    matches, fn_idx, fp_idx = greedy_match(gt, pred, iou_threshold=args.iou, decision="violence")
+    matches, fn_idx, fp_idx = greedy_match(
+        gt, pred, iou_threshold=args.iou, decision="violence"
+    )
 
     tp = len(matches)
     fn = len(fn_idx)
@@ -135,18 +152,34 @@ def main() -> None:
             "iou_threshold": args.iou,
             "matches": [
                 {
-                    "gt": {"t_start": gt[i].t_start, "t_end": gt[i].t_end, "pair_id": gt[i].pair_id},
-                    "pred": {"t_start": pred[j].t_start, "t_end": pred[j].t_end, "pair_id": pred[j].pair_id},
+                    "gt": {
+                        "t_start": gt[i].t_start,
+                        "t_end": gt[i].t_end,
+                        "pair_id": gt[i].pair_id,
+                    },
+                    "pred": {
+                        "t_start": pred[j].t_start,
+                        "t_end": pred[j].t_end,
+                        "pair_id": pred[j].pair_id,
+                    },
                     "iou": s,
                 }
                 for i, j, s in matches
             ],
             "false_positives": [
-                {"t_start": pred[j].t_start, "t_end": pred[j].t_end, "pair_id": pred[j].pair_id}
+                {
+                    "t_start": pred[j].t_start,
+                    "t_end": pred[j].t_end,
+                    "pair_id": pred[j].pair_id,
+                }
                 for j in fp_idx
             ],
             "false_negatives": [
-                {"t_start": gt[i].t_start, "t_end": gt[i].t_end, "pair_id": gt[i].pair_id}
+                {
+                    "t_start": gt[i].t_start,
+                    "t_end": gt[i].t_end,
+                    "pair_id": gt[i].pair_id,
+                }
                 for i in fn_idx
             ],
         },

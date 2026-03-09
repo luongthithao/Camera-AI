@@ -32,21 +32,35 @@ def main() -> None:
     if not os.path.exists(pred):
         raise FileNotFoundError(f"Missing prediction: {pred}")
 
-    run([
-        "python", "src/eval_event.py",
-        "--gt", gt,
-        "--pred", pred,
-        "--duration", str(args.duration),
-        "--out", report
-    ])
+    run(
+        [
+            "python",
+            "src/eval_event.py",
+            "--gt",
+            gt,
+            "--pred",
+            pred,
+            "--duration",
+            str(args.duration),
+            "--out",
+            report,
+        ]
+    )
 
-    run([
-        "python", "src/export_fpfn.py",
-        "--report", report,
-        "--video", video,
-        "--duration", str(args.duration),
-        "--out_dir", out_dir
-    ])
+    run(
+        [
+            "python",
+            "src/export_fpfn.py",
+            "--report",
+            report,
+            "--video",
+            video,
+            "--duration",
+            str(args.duration),
+            "--out_dir",
+            out_dir,
+        ]
+    )
 
     print(f"Done for case: {base_name}")
     print(f"Report: {report}")

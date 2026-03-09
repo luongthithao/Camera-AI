@@ -1,6 +1,6 @@
 {
   "counts": {
-    "tp": 1,
+    "tp": 2,
     "fp": 0,
     "fn": 0
   },
@@ -9,23 +9,36 @@
     "event_recall": 1.0,
     "event_f1": 1.0,
     "fp_per_hour": 0.0,
-    "avg_detection_latency_sec": 1.0
+    "avg_detection_latency_sec": 0.15000000000000124
   },
   "matching": {
     "iou_threshold": 0.3,
     "matches": [
       {
         "gt": {
-          "t_start": 20.0,
-          "t_end": 22.0,
-          "pair_id": "p1"
+          "t_start": 76.0,
+          "t_end": 86.5,
+          "pair_id": "global"
         },
         "pred": {
-          "t_start": 21.0,
-          "t_end": 23.0,
-          "pair_id": "p1"
+          "t_start": 76.2,
+          "t_end": 86.2,
+          "pair_id": "global"
         },
-        "iou": 0.3333333333333333
+        "iou": 0.9523809523809523
+      },
+      {
+        "gt": {
+          "t_start": 13.0,
+          "t_end": 16.5,
+          "pair_id": "global"
+        },
+        "pred": {
+          "t_start": 13.1,
+          "t_end": 16.4,
+          "pair_id": "global"
+        },
+        "iou": 0.9428571428571425
       }
     ],
     "false_positives": [],

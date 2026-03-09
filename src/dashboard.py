@@ -54,7 +54,9 @@ def build_markdown(summary: Dict[str, Any]) -> str:
     lines.append(f"- Event Recall: **{format_float(m['event_recall'])}**\n")
     lines.append(f"- Event F1: **{format_float(m['event_f1'])}**\n")
     lines.append(f"- FP/hour: **{format_float(m['fp_per_hour'])}**\n")
-    lines.append(f"- Avg latency (sec): **{format_float(m['avg_detection_latency_sec'])}**\n")
+    lines.append(
+        f"- Avg latency (sec): **{format_float(m['avg_detection_latency_sec'])}**\n"
+    )
 
     lines.append("\n## Error slices\n")
     lines.append(f"- #FP events: **{summary['num_fp']}**\n")
@@ -70,7 +72,9 @@ def build_markdown(summary: Dict[str, Any]) -> str:
 
     lines.append("\n## Next actions\n")
     lines.append("- Review 5–10 FP clips and tag root cause categories.\n")
-    lines.append("- Review 5–10 FN clips and tag missed-motion / occlusion / distance issues.\n")
+    lines.append(
+        "- Review 5–10 FN clips and tag missed-motion / occlusion / distance issues.\n"
+    )
     return "".join(lines)
 
 
@@ -144,8 +148,14 @@ def build_html(summary: Dict[str, Any]) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--report", required=True, help="Path to report.json from eval_event.py")
-    ap.add_argument("--out_dir", default="outputs/dashboard", help="Output directory for dashboard artifacts")
+    ap.add_argument(
+        "--report", required=True, help="Path to report.json from eval_event.py"
+    )
+    ap.add_argument(
+        "--out_dir",
+        default="outputs/dashboard",
+        help="Output directory for dashboard artifacts",
+    )
     args = ap.parse_args()
 
     report = load_json(args.report)
